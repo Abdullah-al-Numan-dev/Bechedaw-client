@@ -23,3 +23,16 @@ export interface Review {
   reviewerId: { name: string } | null;
   listingId: { title: string } | null;
 }
+
+export interface Order {
+  _id: string;
+  listingTitle: string;
+  amount: number;
+  status: "pending" | "confirmed" | "shipped" | "delivered" | "cancelled" | "refunded";
+  paymentStatus: "unpaid" | "paid" | "failed" | "refunded";
+  createdAt: string;
+  buyerId: { _id: string; name: string; email?: string };
+  sellerId: { _id: string; name: string; businessName?: string; phone?: string };
+  shippingAddress: { name: string; phone: string; address: string; city: string };
+  timeline: { status: string; at: string }[];
+}
