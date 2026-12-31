@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, LayoutDashboard, Package, ShoppingBag, Star, Store, Tag, TrendingUp, User, Wallet, type LucideIcon } from "lucide-react";
+import { Heart, Layers, LayoutDashboard, Package, ShoppingBag, Star, Store, Tag, TrendingUp, User, Users, Wallet, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/shared/Logo";
@@ -30,7 +30,17 @@ const menus: Record<SessionUser["role"], Item[]> = {
         ["/reviews", "My Reviews", Star],
         ["/profile", "Profile", User],
     ],
-    admin: [],
+    admin: [
+        ["", "Overview", LayoutDashboard],
+        ["/users", "Users", Users],
+        ["/sellers", "Sellers", Store],
+        ["/listings", "Listings", Tag],
+        ["/categories", "Categories", Layers],
+        ["/orders", "Orders", Package],
+        ["/transactions", "Transactions", Wallet],
+        ["/reviews", "Reviews", Star],
+        ["/profile", "Profile", User],
+    ],
 };
 
 export function DashboardShell({ user, children }: { user: SessionUser; children: React.ReactNode }) {
