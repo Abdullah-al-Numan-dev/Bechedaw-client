@@ -1,16 +1,35 @@
-import { Button } from "@/components/ui/button";
+import { Suspense } from "react";
+import { Categories } from "@/components/home/Categories";
+import { FeaturedListings, FeaturedSkeleton } from "@/components/home/FeaturedListings";
+import { Hero } from "@/components/home/Hero";
+import { HowItWorks, SellCta, WhyChoose } from "@/components/home/InfoSections";
+import { Testimonials } from "@/components/home/Testimonials";
+import { Skeleton } from "@/components/ui/skeleton";
 
-export default async function Home() {
-  const response = await fetch(`${process.env.API_URL}/api/v1/categories`, { cache: "no-store" });
-  const { data } = (await response.json()) as { data: { _id: string; name: string }[] };
+export const dynamic = "force-dynamic";
 
+export default function Home() {
   return (
-    <main className="brand min-h-screen">
-      <div className="container-page space-y-6 py-24">
-        <h1 className="text-5xl">Bechedaw is connected</h1>
-        <p className="text-muted-foreground">{data.map((category) => category.name).join(", ")}</p>
-        <Button size="lg">Explore listings</Button>
-      </div>
+    <main>
+      <Hero />
+      <section className="container-page py-16">
+        <h2 className="mb-8 text-3xl">Featured listings</h2>
+        <Suspense fallback={<FeaturedSkeleton />}>
+          <FeaturedListings />
+        </Suspense>
+      </section>
+      <section className="container-page pb-16">
+        <h2 className="mb-8 text-3xl">Popular categories</h2>
+        <Suspense fallback={<Skeleton className="h-48 rounded-xl" />}>
+          <Categories />
+        </Suspense>
+      </section>
+      <HowItWorks />
+      <WhyChoose />
+      <Suspense fallback={null}>
+        <Testimonials />
+      </Suspense>
+      <SellCta />
     </main>
   );
 }
