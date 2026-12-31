@@ -40,6 +40,10 @@
 
 /* Green sections: buttons and text inside switch colours automatically */
 .brand {
+  --muted: var(--forest-deep);
+  --accent: var(--forest-deep);
+  --accent-foreground: oklch(99% 0.005 90);
+  --input: oklch(68% 0.08 154);
   --background: var(--forest);
   --foreground: oklch(99% 0.005 90);
   --primary: var(--peach);
@@ -87,11 +91,32 @@
 }
 
 @layer base {
-  * { @apply border-border outline-ring/50; }
-  html, body { overflow-x: clip; }
-  body { @apply bg-background text-foreground font-sans antialiased; }
-  h1, h2, h3 { font-family: var(--font-gabarito); font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; }
-  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-gabarito);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }
 
 @utility container-page {
