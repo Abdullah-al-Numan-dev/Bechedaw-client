@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format";
 import { serverFetch } from "@/lib/server-api";
 import type { Listing, Review } from "@/types";
+import { BuyActions } from "@/components/listing/BuyActions";
 
 type Details = Listing & {
   views: number;
@@ -59,9 +60,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
         <p className="text-muted-foreground">
           {listing.categoryId.name} · {listing.location} · {listing.views} views
         </p>
-        <Button size="lg" className="w-full" asChild>
-          <Link href={`/checkout/${listing._id}`}>Buy Now</Link>
-        </Button>
+        <BuyActions listingId={listing._id} sellerId={listing.sellerId._id} />
         <div className="border-t pt-4">
           <p className="font-bold">{listing.sellerId.businessName ?? listing.sellerId.name}</p>
           <p className="text-sm text-muted-foreground">
