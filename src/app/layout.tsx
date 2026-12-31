@@ -13,7 +13,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${gabarito.variable} ${manrope.variable}`}>
+    <html
+      lang="en"
+      className={`${gabarito.variable} ${manrope.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         {children}
         <Toaster richColors position="top-center" />
